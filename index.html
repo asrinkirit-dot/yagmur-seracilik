@@ -8,6 +8,9 @@
 <title>Yağmur Seracılık | Doğadan Geleceğe</title>
 <meta name="description" content="Yağmur Seracılık. Türkiye ve yurt dışında profesyonel sera kurulum, proje ve montaj hizmetleri.">
 
+<!-- TARAYICI SEKME LOGOSU -->
+<link rel="icon" type="image/jpeg" href="8026f7a6-2cd4-4921-9388-35e263dffa60.jpg">
+
 <style>
 :root {
   --green: #174b32;
@@ -222,6 +225,49 @@ nav .nav-button {
   transform: translateY(-2px);
 }
 
+/* İSTATİSTİKLER */
+
+.stats-section {
+  background: var(--green);
+  padding: 35px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px 15px;
+  text-align: center;
+  box-shadow: 0 8px 25px #0002;
+  border-bottom: 5px solid #b5d0b7;
+  transition: transform .25s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-number {
+  color: var(--green);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
 /* ABOUT */
 
 .about {
@@ -316,7 +362,7 @@ nav .nav-button {
   font-size: 14px;
 }
 
-/* WORK PROCESS */
+/* ÇALIŞMA SÜRECİ */
 
 .process {
   background: #f2f5f1;
@@ -393,7 +439,7 @@ nav .nav-button {
   font-weight: 600;
 }
 
-/* GALLERY */
+/* GALERİ */
 
 .gallery {
   background: white;
@@ -417,7 +463,7 @@ nav .nav-button {
   transform: scale(1.015);
 }
 
-/* CONTACT */
+/* İLETİŞİM */
 
 .contact {
   background: var(--green);
@@ -554,7 +600,7 @@ footer {
   color: #c5d2c8;
 }
 
-/* WHATSAPP FLOAT */
+/* WHATSAPP BUTONU */
 
 .whatsapp-float {
   position: fixed;
@@ -570,7 +616,7 @@ footer {
   box-shadow: 0 5px 18px #0003;
 }
 
-/* RESPONSIVE */
+/* MOBİL UYUMLULUK */
 
 @media(max-width: 950px) {
   nav {
@@ -665,6 +711,19 @@ footer {
     padding: 65px 0;
   }
 
+  .stats-section {
+    padding: 25px 0;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .stat-card {
+    padding: 22px 12px;
+  }
+
   .about-grid,
   .services-grid,
   .process-grid,
@@ -729,7 +788,7 @@ footer {
 
 <main>
 
-<!-- HERO -->
+<!-- ANA GÖRSEL -->
 
 <section class="hero" id="anasayfa">
   <div class="container">
@@ -746,7 +805,36 @@ footer {
   </div>
 </section>
 
-<!-- ABOUT -->
+<!-- İSTATİSTİK KUTULARI -->
+
+<section class="stats-section">
+  <div class="container stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-number">
+        <span class="counter" data-target="100">0</span>+
+      </div>
+      <div class="stat-label">Kurulan Sera</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-number">
+        <span class="counter" data-target="12">0</span>
+      </div>
+      <div class="stat-label">Hizmet Verilen Ülke</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-number">
+        <span class="counter" data-target="30">0</span>
+      </div>
+      <div class="stat-label">Yıllık Güven ve Tecrübe</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HAKKIMIZDA -->
 
 <section class="about" id="hakkimizda">
   <div class="container">
@@ -790,7 +878,7 @@ footer {
   </div>
 </section>
 
-<!-- SERVICES -->
+<!-- HİZMETLERİMİZ -->
 
 <section id="hizmetler">
   <div class="container">
@@ -825,7 +913,7 @@ footer {
   </div>
 </section>
 
-<!-- PROCESS -->
+<!-- ÇALIŞMA SÜRECİMİZ -->
 
 <section class="process" id="surec">
   <div class="container">
@@ -866,7 +954,7 @@ footer {
   </div>
 </section>
 
-<!-- GALLERY -->
+<!-- PROJELERİMİZ -->
 
 <section class="gallery" id="projeler">
   <div class="container">
@@ -887,7 +975,7 @@ footer {
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- İLETİŞİM -->
 
 <section class="contact" id="iletisim">
   <div class="container">
@@ -926,7 +1014,7 @@ footer {
 
 </main>
 
-<!-- FOOTER -->
+<!-- ALT BÖLÜM -->
 
 <footer>
   <div class="container">
@@ -971,6 +1059,9 @@ footer {
 </a>
 
 <script>
+
+/* MOBİL MENÜ */
+
 function toggleMenu() {
   document.getElementById("mainNav").classList.toggle("open");
 }
@@ -978,6 +1069,8 @@ function toggleMenu() {
 function closeMenu() {
   document.getElementById("mainNav").classList.remove("open");
 }
+
+/* WHATSAPP TEKLİF FORMU */
 
 function sendWhatsApp(event) {
   event.preventDefault();
@@ -988,16 +1081,63 @@ function sendWhatsApp(event) {
   const message = document.getElementById("message").value;
 
   const text =
-    "Merhaba, Yağmur Seracılık web sitesinden teklif talep ediyorum.%0A%0A" +
-    "Ad Soyad: " + encodeURIComponent(name) + "%0A" +
-    "Telefon: " + encodeURIComponent(phone) + "%0A" +
-    "Proje / Şehir: " + encodeURIComponent(project) + "%0A" +
-    "Mesaj: " + encodeURIComponent(message);
+    "Merhaba, Yağmur Seracılık web sitesinden teklif talep ediyorum.\n\n" +
+    "Ad Soyad: " + name + "\n" +
+    "Telefon: " + phone + "\n" +
+    "Proje / Şehir: " + project + "\n" +
+    "Mesaj: " + message;
 
-  window.open("https://wa.me/905320527807?text=" + text, "_blank");
+  window.open(
+    "https://wa.me/905320527807?text=" + encodeURIComponent(text),
+    "_blank"
+  );
 }
 
+/* OTOMATİK YIL */
+
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ANİMASYONLU SAYILAR */
+
+const counters = document.querySelectorAll(".counter");
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      const counter = entry.target;
+      const target = Number(counter.dataset.target);
+      const duration = 1800;
+      const startTime = performance.now();
+
+      function updateNumber(now) {
+
+        const progress = Math.min(
+          (now - startTime) / duration,
+          1
+        );
+
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        counter.textContent = Math.floor(target * eased);
+
+        if (progress < 1) {
+          requestAnimationFrame(updateNumber);
+        } else {
+          counter.textContent = target;
+        }
+      }
+
+      requestAnimationFrame(updateNumber);
+      observer.unobserve(counter);
+    }
+
+  });
+}, { threshold: 0.5 });
+
+counters.forEach(counter => observer.observe(counter));
+
 </script>
 
 </body>
