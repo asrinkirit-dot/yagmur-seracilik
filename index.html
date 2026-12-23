@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -5,188 +6,235 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Yağmur Seracılık | Doğadan Geleceğe</title>
-<meta name="description" content="Yağmur Seracılık; Türkiye'de ve yurt dışında profesyonel sera kurulum, projelendirme ve montaj hizmetleri.">
+<meta name="description" content="Yağmur Seracılık. Türkiye ve yurt dışında profesyonel sera kurulum, proje ve montaj hizmetleri.">
 
 <style>
 :root {
-  --green: #668b73;
-  --dark: #173d32;
-  --blue: #477b91;
-  --light: #f1f5f1;
-  --text: #17221d;
+  --green: #174b32;
+  --dark: #103624;
+  --light: #f3f6f2;
+  --blue: #244d68;
   --white: #ffffff;
+  --text: #202820;
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
-
-html { scroll-behavior: smooth; }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   color: var(--text);
-  line-height: 1.7;
   background: white;
+  line-height: 1.6;
 }
 
-a { text-decoration: none; }
-
-header {
-  background: var(--dark);
-  color: white;
-  padding: 13px 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 4px 18px #0002;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  min-width: 240px;
+.container {
+  width: min(1160px, 92%);
+  margin: auto;
 }
 
-/* Orijinal logo dosyası korunmaktadır. */
-.logo img {
-  width: 76px;
-  height: 68px;
-  object-fit: contain;
+section {
+  padding: 85px 0;
 }
-
-.logo-text strong {
-  display: block;
-  color: white;
-  font-size: 20px;
-  letter-spacing: 1px;
-}
-
-.logo-text span {
-  display: block;
-  color: #c9d9ce;
-  font-size: 11px;
-  letter-spacing: 3px;
-  font-weight: bold;
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-
-nav a {
-  color: white;
-  font-size: 14px;
-  font-weight: bold;
-  transition: .3s;
-}
-
-nav a:hover { color: #b9d6c0; }
-
-.nav-cta {
-  background: white;
-  color: var(--dark);
-  padding: 10px 19px;
-  border-radius: 7px;
-}
-
-.menu-toggle {
-  display: none;
-  background: transparent;
-  color: white;
-  border: 1px solid #ffffff70;
-  border-radius: 7px;
-  padding: 8px 12px;
-  font-size: 23px;
-  cursor: pointer;
-}
-
-.hero {
-  min-height: 590px;
-  display: flex;
-  align-items: center;
-  padding: 85px 8%;
-  color: white;
-  background:
-    linear-gradient(90deg, #173d32ed, #173d3270),
-    url("sera-ic-yapi.webp") center/cover;
-}
-
-.hero-content { max-width: 700px; }
-
-.hero h1 {
-  font-size: clamp(38px, 5vw, 62px);
-  line-height: 1.15;
-  margin-bottom: 22px;
-}
-
-.hero p {
-  font-size: 19px;
-  margin-bottom: 30px;
-  max-width: 620px;
-}
-
-.btn {
-  display: inline-block;
-  background: var(--green);
-  color: white;
-  padding: 14px 25px;
-  border-radius: 7px;
-  font-weight: bold;
-  margin: 5px 8px 5px 0;
-  transition: .3s;
-}
-
-.btn:hover {
-  background: var(--blue);
-  transform: translateY(-2px);
-}
-
-.btn-light {
-  background: white;
-  color: var(--dark);
-}
-
-section { padding: 85px 8%; }
 
 .section-title {
   text-align: center;
   margin-bottom: 45px;
 }
 
+.section-title span {
+  color: var(--green);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
 .section-title h2 {
-  font-size: clamp(29px, 4vw, 40px);
+  font-size: clamp(27px, 4vw, 39px);
   color: var(--dark);
-  margin-bottom: 8px;
+  margin-top: 8px;
 }
 
 .section-title p {
-  color: #52645a;
-  font-size: 16px;
+  max-width: 680px;
+  margin: 12px auto 0;
+  color: #555;
 }
 
-/* HAKKIMIZDA */
+/* HEADER */
+
+header {
+  background: var(--green);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 18px #0002;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 94px;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: stretch;
+  min-height: 76px;
+  overflow: hidden;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  width: 91px;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 66px;
+  object-fit: contain;
+}
+
+.brand-name {
+  background: var(--green);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 15px;
+}
+
+.brand-name strong {
+  font-size: 21px;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+
+.brand-name small {
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+nav a {
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+nav a:hover {
+  color: #c8dfc9;
+}
+
+nav .nav-button {
+  background: white;
+  color: var(--green);
+  padding: 12px 19px;
+  border-radius: 5px;
+}
+
+.menu-toggle {
+  display: none;
+  color: white;
+  background: transparent;
+  border: 0;
+  font-size: 29px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(9,37,24,.88), rgba(9,37,24,.48)),
+    url("sera-ic-yapi.webp") center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 720px;
+  padding: 80px 0;
+}
+
+.hero-label {
+  display: inline-block;
+  border: 1px solid #ffffff80;
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 23px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 66px);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+.hero p {
+  font-size: 17px;
+  max-width: 600px;
+  color: #f0f4f0;
+  margin-bottom: 30px;
+}
+
+.primary-button {
+  display: inline-block;
+  background: white;
+  color: var(--green);
+  padding: 14px 24px;
+  border-radius: 5px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.primary-button:hover {
+  background: #dcebdc;
+  transform: translateY(-2px);
+}
+
+/* ABOUT */
 
 .about {
   background: var(--light);
 }
 
 .about-banner {
-  background: var(--dark);
+  background: var(--green);
   color: white;
-  padding: 38px;
-  border-radius: 16px;
-  text-align: center;
+  border-radius: 12px;
+  padding: 40px;
   margin-bottom: 28px;
+  text-align: center;
 }
 
 .about-banner h3 {
@@ -195,44 +243,42 @@ section { padding: 85px 8%; }
 }
 
 .about-banner p {
-  max-width: 850px;
+  max-width: 780px;
   margin: auto;
-  color: #edf4ef;
-  font-size: 16px;
+  color: #e8f0e9;
 }
 
 .about-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
 }
 
-.about-card {
+.info-card {
   background: white;
-  padding: 30px;
-  border-radius: 13px;
-  border-left: 5px solid var(--green);
-  box-shadow: 0 5px 18px #0000000c;
+  padding: 27px 22px;
+  border-radius: 10px;
+  border: 1px solid #e2e9e1;
+  box-shadow: 0 7px 20px #193b2410;
 }
 
-.about-card .symbol {
-  font-size: 34px;
+.info-card .symbol {
+  font-size: 29px;
   margin-bottom: 12px;
 }
 
-.about-card h3 {
-  color: #111d17;
-  font-size: 21px;
-  font-weight: 800;
+.info-card h3 {
+  color: var(--green);
+  font-size: 18px;
   margin-bottom: 9px;
 }
 
-.about-card p {
-  color: #202c25;
-  font-weight: 600;
+.info-card p {
+  font-size: 14px;
+  color: #424a43;
 }
 
-/* HİZMETLER */
+/* SERVICES */
 
 .services-grid {
   display: grid;
@@ -240,132 +286,130 @@ section { padding: 85px 8%; }
   gap: 22px;
 }
 
-.service {
-  padding: 32px 25px;
-  background: var(--light);
-  border-radius: 13px;
-  text-align: center;
-  border-bottom: 5px solid var(--green);
-  transition: .3s;
+.service-card {
+  background: white;
+  border: 1px solid #e1e8e1;
+  border-radius: 10px;
+  padding: 32px 27px;
+  box-shadow: 0 8px 25px #102b1b0d;
+  transition: .25s;
 }
 
-.service:hover {
+.service-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 25px #00000012;
+  border-color: #8eae92;
 }
 
-.service .symbol {
-  font-size: 42px;
+.service-card .symbol {
+  font-size: 35px;
+  margin-bottom: 17px;
+}
+
+.service-card h3 {
+  color: var(--green);
+  font-size: 20px;
   margin-bottom: 12px;
 }
 
-.service h3 {
-  color: var(--dark);
-  font-size: 21px;
-  margin-bottom: 10px;
+.service-card p {
+  color: #4d554e;
+  font-size: 14px;
 }
 
-.service p {
-  color: #26352d;
-  font-weight: 600;
-}
-
-/* ÇALIŞMA SÜRECİ */
+/* WORK PROCESS */
 
 .process {
-  background: #f5f7f4;
+  background: #f2f5f1;
 }
 
 .process-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
 }
 
 .process-card {
   position: relative;
-  min-height: 285px;
-  padding: 30px;
-  border-radius: 15px;
   overflow: hidden;
-  background: white;
-  box-shadow: 0 7px 24px #0000000c;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
   isolation: isolate;
+  min-height: 290px;
+  background: white;
+  border: 1px solid #d6e0d5;
+  border-radius: 12px;
+  padding: 28px 23px;
+  box-shadow: 0 8px 22px #142e1b10;
 }
 
 .process-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    0deg,
-    #ffffff 12%,
-    #ffffffed 43%,
-    #ffffff85 100%
-  );
   z-index: -1;
+  opacity: .23;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 115% auto;
 }
 
-.process-card .step-art {
-  position: absolute;
-  width: 210px;
-  height: 175px;
-  right: 8px;
-  top: 5px;
-  opacity: .20;
-  z-index: -2;
+.process-card:nth-child(1)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 230'%3E%3Cg fill='none' stroke='%23174b32' stroke-width='3'%3E%3Cpath d='M25 190V110L200 25 375 110V190M45 190V120L200 45 355 120V190M25 110H375M45 120H355M90 95V190M150 65V190M250 65V190M310 95V190M25 190H375'/%3E%3Cpath d='M70 150H330M70 170H330' stroke-dasharray='5 5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-.process-card .number {
-  color: var(--green);
-  font-size: 43px;
-  font-weight: 900;
-  line-height: 1;
-  margin-bottom: 12px;
+.process-card:nth-child(2)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 230'%3E%3Cg fill='none' stroke='%23244d68' stroke-width='3'%3E%3Cpath d='M35 190V90Q200 -15 365 90V190M60 190V100Q200 10 340 100V190M35 190H365M60 150H340M100 65V190M200 25V190M300 65V190'/%3E%3Cpath d='M25 205H375M45 215H355' stroke-dasharray='7 5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.process-card:nth-child(3)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 230'%3E%3Cg fill='none' stroke='%23174b32' stroke-width='3'%3E%3Cpath d='M25 190V110L200 30 375 110V190M25 110H375M60 125V190M115 85V190M200 45V190M285 85V190M340 125V190M25 190H375M55 160H345'/%3E%3Ccircle cx='200' cy='110' r='23'/%3E%3Cpath d='M200 87V133M177 110H223'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.process-card:nth-child(4)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 230'%3E%3Cg fill='none' stroke='%23244d68' stroke-width='3'%3E%3Cpath d='M30 190V105L200 25 370 105V190M50 190V115L200 45 350 115V190M30 190H370M50 140H350M100 95V190M200 45V190M300 95V190'/%3E%3Cpath d='M165 150L190 175 240 115' stroke-width='7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.process-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  background: var(--green);
+  color: white;
+  font-weight: 800;
+  border-radius: 50%;
+  margin-bottom: 19px;
 }
 
 .process-card h3 {
-  color: #101c15;
-  font-size: 23px;
-  font-weight: 900;
-  margin-bottom: 9px;
+  color: var(--dark);
+  font-size: 19px;
+  line-height: 1.3;
+  margin-bottom: 12px;
 }
 
 .process-card p {
-  color: #1b2920;
+  font-size: 14px;
+  color: #343d35;
   font-weight: 600;
-  max-width: 470px;
 }
 
-.process-note {
-  margin-top: 25px;
-  padding: 22px;
-  background: var(--dark);
-  color: white;
-  text-align: center;
-  border-radius: 12px;
-  font-weight: bold;
+/* GALLERY */
+
+.gallery {
+  background: white;
 }
-
-/* PROJELER */
-
-.gallery { background: white; }
 
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
+  gap: 18px;
 }
 
 .gallery-grid img {
   width: 100%;
-  height: 330px;
+  height: 310px;
   object-fit: cover;
-  border-radius: 13px;
-  box-shadow: 0 5px 18px #00000015;
+  border-radius: 9px;
   transition: .3s;
 }
 
@@ -373,283 +417,281 @@ section { padding: 85px 8%; }
   transform: scale(1.015);
 }
 
-/* TEKLİF FORMU */
+/* CONTACT */
 
-.quote {
-  background: var(--light);
+.contact {
+  background: var(--green);
+  color: white;
 }
 
-.quote-box {
-  max-width: 760px;
-  margin: auto;
-  background: white;
-  padding: 35px;
-  border-radius: 15px;
-  box-shadow: 0 5px 22px #0000000c;
+.contact .section-title h2 {
+  color: white;
 }
 
-.quote-box h3 {
-  color: var(--dark);
-  font-size: 25px;
-  margin-bottom: 8px;
+.contact .section-title p,
+.contact .section-title span {
+  color: #e1eee2;
 }
 
-.quote-box > p {
-  margin-bottom: 24px;
-  color: #4b5b51;
-}
-
-.form-grid {
+.contact-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 17px;
+  gap: 35px;
+  align-items: center;
 }
 
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.form-field.full { grid-column: 1 / -1; }
-
-.form-field label {
-  color: #17221d;
-  font-weight: bold;
-}
-
-.form-field input,
-.form-field select,
-.form-field textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #cbd6ce;
-  border-radius: 7px;
-  font: inherit;
-  color: #17221d;
-  background: white;
-}
-
-.form-field textarea {
-  min-height: 110px;
-  resize: vertical;
-}
-
-.quote-box button {
-  width: 100%;
-  border: 0;
-  cursor: pointer;
-  font-size: 16px;
-  margin-top: 20px;
-}
-
-/* İLETİŞİM */
-
-.contact { text-align: center; }
-
-.contact-info {
-  max-width: 700px;
-  margin: auto;
-  background: var(--light);
-  padding: 38px;
-  border-radius: 15px;
-}
-
-.contact-info h3 { color: var(--dark); }
-
-.contact-info h2 {
-  color: var(--dark);
-  font-size: 30px;
-  margin: 8px 0;
+.contact-info h3 {
+  font-size: 25px;
+  margin-bottom: 15px;
 }
 
 .contact-info p {
-  margin: 15px 0;
-  color: #26352d;
-  font-weight: 600;
+  color: #e2ece3;
+  margin-bottom: 13px;
 }
 
-/* FOOTER VE SOSYAL MEDYA */
+.contact-box {
+  background: white;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 30px;
+}
+
+.contact-box h3 {
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.contact-box input,
+.contact-box textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  border: 1px solid #d8e0d8;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.contact-box textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.contact-box button {
+  width: 100%;
+  padding: 14px;
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* FOOTER */
 
 footer {
-  background: var(--dark);
+  background: #102d20;
   color: white;
-  padding: 45px 8% 25px;
+  padding: 30px 0;
 }
 
-.footer-content {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 35px;
-  max-width: 1100px;
-  margin: auto;
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 22px;
 }
 
-.footer-brand h3 {
-  font-size: 23px;
-  margin-bottom: 8px;
+.footer-brand strong {
+  font-size: 19px;
 }
 
 .footer-brand p {
-  color: #d5e1d8;
+  color: #cbd8ce;
+  font-size: 12px;
 }
 
-.social-area h3 {
-  font-size: 20px;
-  margin-bottom: 18px;
-}
-
-.social-links {
+.social-area {
   display: flex;
+  align-items: center;
+  gap: 14px;
   flex-wrap: wrap;
-  gap: 13px;
+}
+
+.social-area > span {
+  font-size: 13px;
+  color: #dce8de;
 }
 
 .social-link {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 14px;
-  background: #ffffff12;
-  border: 1px solid #ffffff35;
-  border-radius: 9px;
+  gap: 7px;
   color: white;
-  font-weight: bold;
-  transition: .3s;
+  font-size: 12px;
+  transition: .2s;
 }
 
 .social-link:hover {
-  background: #ffffff25;
-  transform: translateY(-3px);
+  opacity: .7;
 }
 
 .social-link img {
-  width: 27px;
-  height: 27px;
+  width: 23px;
+  height: 23px;
   object-fit: contain;
 }
 
-.footer-bottom {
+.copyright {
+  border-top: 1px solid #ffffff20;
+  margin-top: 23px;
+  padding-top: 18px;
   text-align: center;
-  border-top: 1px solid #ffffff30;
-  margin-top: 35px;
-  padding-top: 20px;
-  color: #d5e1d8;
-  font-size: 13px;
+  font-size: 12px;
+  color: #c5d2c8;
 }
 
-.whatsapp-fixed {
+/* WHATSAPP FLOAT */
+
+.whatsapp-float {
   position: fixed;
-  right: 22px;
   bottom: 22px;
+  right: 22px;
+  z-index: 900;
   background: #25D366;
   color: white;
-  padding: 12px 18px;
-  border-radius: 35px;
-  font-weight: bold;
-  z-index: 200;
-  box-shadow: 0 4px 15px #0003;
-  display: flex;
-  align-items: center;
-  gap: 9px;
+  padding: 13px 18px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 5px 18px #0003;
 }
 
-.whatsapp-fixed img {
-  width: 25px;
-  height: 25px;
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+  nav {
+    gap: 13px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .about-grid,
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-@media (max-width: 850px) {
-  header { padding: 12px 4%; }
-
-  nav { gap: 12px; }
-
-  nav a { font-size: 12px; }
-
-  .logo { min-width: auto; }
-}
-
-@media (max-width: 700px) {
-  header {
-    flex-wrap: wrap;
-    padding: 10px 5%;
+@media(max-width: 720px) {
+  .header-inner {
+    min-height: 78px;
   }
 
-  .logo img {
-    width: 62px;
-    height: 58px;
+  .brand {
+    min-height: 63px;
   }
 
-  .logo-text strong { font-size: 17px; }
-
-  .logo-text span {
-    font-size: 9px;
-    letter-spacing: 2px;
+  .brand-logo {
+    width: 72px;
+    padding: 5px;
   }
 
-  .menu-toggle { display: block; }
+  .brand-logo img {
+    height: 55px;
+  }
+
+  .brand-name {
+    padding: 7px 10px;
+  }
+
+  .brand-name strong {
+    font-size: 16px;
+  }
+
+  .brand-name small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
 
   nav {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
     width: 100%;
+    background: var(--dark);
+    padding: 20px;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 8px 0;
   }
 
-  nav.open { display: flex; }
+  nav.open {
+    display: flex;
+  }
 
   nav a {
+    font-size: 15px;
     padding: 12px 5px;
-    font-size: 14px;
-    border-top: 1px solid #ffffff20;
   }
 
-  nav .nav-cta {
+  nav .nav-button {
     text-align: center;
     margin-top: 10px;
   }
 
   .hero {
-    min-height: 490px;
-    padding: 65px 7%;
+    min-height: 520px;
   }
 
-  .hero p { font-size: 16px; }
+  .hero-content {
+    padding: 65px 0;
+  }
 
-  section { padding: 60px 6%; }
+  section {
+    padding: 65px 0;
+  }
 
   .about-grid,
-  .process-grid,
   .services-grid,
+  .process-grid,
   .gallery-grid,
-  .footer-content {
+  .contact-grid {
     grid-template-columns: 1fr;
   }
 
-  .gallery-grid img { height: 260px; }
+  .about-banner {
+    padding: 27px 20px;
+  }
 
-  .about-banner { padding: 28px 22px; }
+  .process-card {
+    min-height: 260px;
+  }
 
-  .about-card { padding: 25px; }
+  .gallery-grid img {
+    height: 245px;
+  }
 
-  .process-card { min-height: 270px; }
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-  .quote-box { padding: 25px 20px; }
-
-  .form-grid { grid-template-columns: 1fr; }
-
-  .form-field.full { grid-column: auto; }
-
-  .social-links { flex-direction: column; }
-
-  .social-link { width: 100%; }
-
-  .whatsapp-fixed {
-    right: 14px;
-    bottom: 14px;
-    padding: 11px 14px;
+  .social-area {
+    gap: 13px;
   }
 }
 </style>
@@ -658,418 +700,273 @@ footer {
 <body>
 
 <header>
-  <div class="logo">
-    <img src="8026f7a6-2cd4-4921-9388-35e263dffa60.jpg"
-         alt="Yağmur Seracılık Orijinal Logo">
+  <div class="container header-inner">
 
-    <div class="logo-text">
-      <strong>YAĞMUR SERACILIK</strong>
-      <span>DOĞADAN GELECEĞE</span>
-    </div>
+    <a href="#anasayfa" class="brand">
+      <div class="brand-logo">
+        <img src="8026f7a6-2cd4-4921-9388-35e263dffa60.jpg" alt="Yağmur Seracılık orijinal logosu">
+      </div>
+
+      <div class="brand-name">
+        <strong>YAĞMUR<br>SERACILIK</strong>
+        <small>DOĞADAN GELECEĞE</small>
+      </div>
+    </a>
+
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menüyü aç">☰</button>
+
+    <nav id="mainNav">
+      <a href="#anasayfa" onclick="closeMenu()">Ana Sayfa</a>
+      <a href="#hakkimizda" onclick="closeMenu()">Hakkımızda</a>
+      <a href="#hizmetler" onclick="closeMenu()">Hizmetlerimiz</a>
+      <a href="#surec" onclick="closeMenu()">Çalışma Sürecimiz</a>
+      <a href="#projeler" onclick="closeMenu()">Projelerimiz</a>
+      <a href="#iletisim" class="nav-button" onclick="closeMenu()">Teklif Al</a>
+    </nav>
+
   </div>
-
-  <button class="menu-toggle" onclick="toggleMenu()"
-          aria-label="Menüyü aç veya kapat">☰</button>
-
-  <nav id="mainNav">
-    <a href="#anasayfa" onclick="closeMenu()">Ana Sayfa</a>
-    <a href="#hakkimizda" onclick="closeMenu()">Hakkımızda</a>
-    <a href="#hizmetler" onclick="closeMenu()">Hizmetlerimiz</a>
-    <a href="#surec" onclick="closeMenu()">Çalışma Sürecimiz</a>
-    <a href="#projeler" onclick="closeMenu()">Projelerimiz</a>
-    <a href="#iletisim" onclick="closeMenu()">İletişim</a>
-    <a href="#teklif" class="nav-cta" onclick="closeMenu()">Teklif Al</a>
-  </nav>
 </header>
 
 <main>
 
-<!-- ANA SAYFA -->
+<!-- HERO -->
 
 <section class="hero" id="anasayfa">
-  <div class="hero-content">
-    <h1>Geleceği Birlikte Yeşertiyoruz</h1>
-
-    <p>
-      Profesyonel sera kurulum ve montaj çözümleriyle
-      Türkiye'de ve dünyanın dört bir yanında hizmetinizdeyiz.
-    </p>
-
-    <a class="btn" href="#projeler">Projelerimizi İnceleyin</a>
-    <a class="btn btn-light" href="#teklif">Projeniz İçin Teklif Alın</a>
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-label">PROFESYONEL SERA ÇÖZÜMLERİ</span>
+      <h1>Geleceğin Seralarını Birlikte Kuruyoruz.</h1>
+      <p>
+        Yağmur Seracılık olarak sera projelendirme, kurulum ve montaj
+        süreçlerinde güvenilir ve profesyonel çözümler sunuyoruz.
+        Türkiye'de ve yurt dışında hizmet veriyoruz.
+      </p>
+      <a href="#iletisim" class="primary-button">Projeniz İçin Teklif Alın →</a>
+    </div>
   </div>
 </section>
 
-<!-- HAKKIMIZDA -->
+<!-- ABOUT -->
 
 <section class="about" id="hakkimizda">
-  <div class="section-title">
-    <h2>Hakkımızda</h2>
-    <p>Doğadan Geleceğe</p>
-  </div>
+  <div class="container">
 
-  <div class="about-banner">
-    <h3>Geleceğin seralarını birlikte kuruyoruz.</h3>
-    <p>
-      Yağmur Seracılık olarak sera kurulum ve montaj alanında
-      profesyonel çözümler sunuyoruz. Her projeyi ihtiyaçlara,
-      arazi koşullarına ve kullanım amacına göre değerlendiriyoruz.
-      Türkiye genelinde ve uluslararası alanda hizmet veriyoruz.
-    </p>
-  </div>
-
-  <div class="about-grid">
-
-    <div class="about-card">
-      <div class="symbol">🤝</div>
-      <h3>GÜVENİLİR HİZMET</h3>
+    <div class="about-banner">
+      <h3>Geleceğin Seralarını Birlikte Kuruyoruz.</h3>
       <p>
-        Her projede açık iletişimi, planlı çalışmayı ve
-        müşteri memnuniyetini esas alıyoruz.
+        Her projeye ihtiyaçları anlayarak başlıyor, doğru planlama ve
+        profesyonel uygulamayla sera kurulum süreçlerini titizlikle
+        yürütüyoruz. Hedefimiz, sağlam ve uzun ömürlü çözümler sunmak.
       </p>
     </div>
 
-    <div class="about-card">
-      <div class="symbol">🏗️</div>
-      <h3>PROFESYONEL KURULUM</h3>
-      <p>
-        Sera projelerinin kurulum ve montaj süreçlerini
-        ihtiyaçlara uygun şekilde yürütüyoruz.
-      </p>
-    </div>
+    <div class="about-grid">
 
-    <div class="about-card">
-      <div class="symbol">🌍</div>
-      <h3>GENİŞ HİZMET AĞI</h3>
-      <p>
-        Türkiye genelinde ve yurt dışında sera projeleri
-        için çalışmalar gerçekleştiriyoruz.
-      </p>
-    </div>
+      <article class="info-card">
+        <div class="symbol">🏗️</div>
+        <h3>Profesyonel Yaklaşım</h3>
+        <p>Her projeyi kendi ihtiyaçları doğrultusunda değerlendiriyor, planlı bir çalışma anlayışıyla ilerliyoruz.</p>
+      </article>
 
-    <div class="about-card">
-      <div class="symbol">📐</div>
-      <h3>İHTİYACA UYGUN PLANLAMA</h3>
-      <p>
-        Projenin kullanım amacını ve arazi koşullarını
-        değerlendirerek uygun çözümleri belirliyoruz.
-      </p>
-    </div>
+      <article class="info-card">
+        <div class="symbol">🌱</div>
+        <h3>Doğru Çözümler</h3>
+        <p>Projenin özelliklerine ve saha koşullarına uygun sera çözümleri üzerinde çalışıyoruz.</p>
+      </article>
 
+      <article class="info-card">
+        <div class="symbol">🤝</div>
+        <h3>Güvenilir İş Birliği</h3>
+        <p>İletişimi ve koordinasyonu çalışma sürecimizin önemli bir parçası olarak görüyoruz.</p>
+      </article>
+
+      <article class="info-card">
+        <div class="symbol">🌍</div>
+        <h3>Geniş Hizmet Ağı</h3>
+        <p>Türkiye'de ve yurt dışında sera kurulum ve montaj projelerinde hizmet sunuyoruz.</p>
+      </article>
+
+    </div>
   </div>
 </section>
 
-<!-- HİZMETLER -->
+<!-- SERVICES -->
 
 <section id="hizmetler">
-  <div class="section-title">
-    <h2>Hizmetlerimiz</h2>
-    <p>Projelerinize profesyonel sera çözümleri</p>
-  </div>
+  <div class="container">
 
-  <div class="services-grid">
-
-    <div class="service">
-      <div class="symbol">🏗️</div>
-      <h3>Sera Kurulumu</h3>
-      <p>
-        İhtiyaçlarınıza ve proje alanınıza uygun
-        sera kurulum çalışmaları.
-      </p>
+    <div class="section-title">
+      <span>HİZMETLERİMİZ</span>
+      <h2>Sera Kurulumunda Çözüm Ortağınız</h2>
+      <p>Projenizin ihtiyaçlarına göre planlanan sera kurulum ve uygulama hizmetleri.</p>
     </div>
 
-    <div class="service">
-      <div class="symbol">🔧</div>
-      <h3>Sera Montajı</h3>
-      <p>
-        Sera sistemlerinin montaj ve uygulama
-        süreçlerinin yürütülmesi.
-      </p>
-    </div>
+    <div class="services-grid">
 
-    <div class="service">
-      <div class="symbol">🌍</div>
-      <h3>Uluslararası Projeler</h3>
-      <p>
-        Türkiye'de ve yurt dışında sera projeleri
-        için kurulum ve montaj hizmetleri.
-      </p>
-    </div>
+      <article class="service-card">
+        <div class="symbol">📐</div>
+        <h3>Proje ve Planlama</h3>
+        <p>Proje ihtiyaçlarının değerlendirilmesi ve sera kurulumuna yönelik planlama çalışmaları.</p>
+      </article>
 
+      <article class="service-card">
+        <div class="symbol">🏗️</div>
+        <h3>Sera Kurulumu</h3>
+        <p>Belirlenen proje doğrultusunda sera yapısının kurulum ve uygulama süreçleri.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="symbol">🔧</div>
+        <h3>Montaj Hizmetleri</h3>
+        <p>Sera yapısının montaj aşamalarının planlı ve koordineli şekilde yürütülmesi.</p>
+      </article>
+
+    </div>
   </div>
 </section>
 
-<!-- ÇALIŞMA SÜRECİ -->
+<!-- PROCESS -->
 
 <section class="process" id="surec">
-  <div class="section-title">
-    <h2>Çalışma Sürecimiz</h2>
-    <p>İlk görüşmeden kurulum aşamasına kadar birlikte ilerliyoruz.</p>
-  </div>
+  <div class="container">
 
-  <div class="process-grid">
-
-    <div class="process-card">
-      <svg class="step-art" viewBox="0 0 220 170" fill="none"
-           xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 145L110 20L205 145H15Z"
-              stroke="#173d32" stroke-width="5"/>
-        <path d="M48 145V105L110 20L172 105V145"
-              stroke="#173d32" stroke-width="4"/>
-        <path d="M110 20V145M48 105H172M75 70H145"
-              stroke="#173d32" stroke-width="3"/>
-        <path d="M20 155H200" stroke="#173d32" stroke-width="5"/>
-      </svg>
-
-      <div class="number">01</div>
-      <h3>İHTİYAÇLARIN BELİRLENMESİ</h3>
-      <p>
-        Nasıl bir sera istediğinizi ve hangi amaçla
-        kullanacağınızı dinliyor, ihtiyaçlarınızı değerlendiriyoruz.
-      </p>
+    <div class="section-title">
+      <span>ÇALIŞMA SÜRECİMİZ</span>
+      <h2>Fikirden Kuruluma, Her Aşamada Yanınızdayız</h2>
+      <p>Projelerinizi belirli aşamalar doğrultusunda planlıyor ve uyguluyoruz.</p>
     </div>
 
-    <div class="process-card">
-      <svg class="step-art" viewBox="0 0 220 170" fill="none"
-           xmlns="http://www.w3.org/2000/svg">
-        <path d="M20 140L110 30L200 140"
-              stroke="#173d32" stroke-width="5"/>
-        <path d="M45 140V105L110 30L175 105V140"
-              stroke="#173d32" stroke-width="4"/>
-        <path d="M45 105H175M110 30V140"
-              stroke="#173d32" stroke-width="3"/>
-        <path d="M25 150H195" stroke="#173d32" stroke-width="5"/>
-        <circle cx="110" cy="85" r="15" stroke="#173d32" stroke-width="4"/>
-      </svg>
+    <div class="process-grid">
 
-      <div class="number">02</div>
-      <h3>ARAZİ VE PROJE DEĞERLENDİRMESİ</h3>
-      <p>
-        Arazi koşullarını ve kullanım amacını değerlendirerek
-        projenize uygun sera sistemini belirliyoruz.
-      </p>
+      <article class="process-card">
+        <div class="process-number">01</div>
+        <h3>Projelendirme ve Analiz</h3>
+        <p>İhtiyaçlarınızı, proje hedeflerinizi ve saha koşullarını değerlendiriyoruz.</p>
+      </article>
+
+      <article class="process-card">
+        <div class="process-number">02</div>
+        <h3>Uygun Çözümün Belirlenmesi</h3>
+        <p>Projenize uygun sera yapısı ve uygulama detayları üzerinde çalışıyoruz.</p>
+      </article>
+
+      <article class="process-card">
+        <div class="process-number">03</div>
+        <h3>Kurulum ve Montaj</h3>
+        <p>Planlanan uygulama doğrultusunda kurulum ve montaj çalışmalarını yürütüyoruz.</p>
+      </article>
+
+      <article class="process-card">
+        <div class="process-number">04</div>
+        <h3>Proje Tamamlama</h3>
+        <p>Çalışma aşamalarını tamamlayarak projeyi planlanan şekilde sonuçlandırıyoruz.</p>
+      </article>
+
     </div>
-
-    <div class="process-card">
-      <svg class="step-art" viewBox="0 0 220 170" fill="none"
-           xmlns="http://www.w3.org/2000/svg">
-        <path d="M25 140L110 25L195 140"
-              stroke="#173d32" stroke-width="5"/>
-        <path d="M50 140V105L110 25L170 105V140"
-              stroke="#173d32" stroke-width="4"/>
-        <path d="M50 105H170M110 25V140"
-              stroke="#173d32" stroke-width="3"/>
-        <path d="M30 150H190" stroke="#173d32" stroke-width="5"/>
-        <path d="M75 105V140M145 105V140"
-              stroke="#173d32" stroke-width="3"/>
-      </svg>
-
-      <div class="number">03</div>
-      <h3>PLANLAMA VE HAZIRLIK</h3>
-      <p>
-        Belirlenen sera sistemine göre kurulum sürecini
-        planlıyor ve uygulama hazırlıklarını yapıyoruz.
-      </p>
-    </div>
-
-    <div class="process-card">
-      <svg class="step-art" viewBox="0 0 220 170" fill="none"
-           xmlns="http://www.w3.org/2000/svg">
-        <path d="M15 140L110 25L205 140"
-              stroke="#173d32" stroke-width="5"/>
-        <path d="M42 140V105L110 25L178 105V140"
-              stroke="#173d32" stroke-width="4"/>
-        <path d="M42 105H178M110 25V140"
-              stroke="#173d32" stroke-width="3"/>
-        <path d="M15 150H205" stroke="#173d32" stroke-width="5"/>
-        <path d="M65 140V110M155 140V110"
-              stroke="#173d32" stroke-width="4"/>
-      </svg>
-
-      <div class="number">04</div>
-      <h3>KURULUM VE MONTAJ</h3>
-      <p>
-        Planlanan çalışmaları sahada uyguluyor,
-        sera kurulum ve montaj sürecini tamamlıyoruz.
-      </p>
-    </div>
-
-  </div>
-
-  <div class="process-note">
-    Her proje kendi ihtiyaçları doğrultusunda değerlendirilir.
-    Sürecin her aşamasında iletişim ve planlamaya önem veriyoruz.
   </div>
 </section>
 
-<!-- PROJELER -->
+<!-- GALLERY -->
 
 <section class="gallery" id="projeler">
-  <div class="section-title">
-    <h2>Projelerimiz</h2>
-    <p>Gerçekleştirdiğimiz çalışmalardan kareler</p>
-  </div>
+  <div class="container">
 
-  <div class="gallery-grid">
-    <img src="sera-ic-yapi.webp" alt="Sera iç yapı çalışması">
-    <img src="sera-kurulum-02.webp" alt="Sera kurulum çalışması">
-    <img src="sera-montaj-01.webp" alt="Sera montaj çalışması">
-    <img src="sera-saha-hazirligi.webp" alt="Sera saha hazırlığı">
-  </div>
-</section>
+    <div class="section-title">
+      <span>PROJELERİMİZ</span>
+      <h2>Çalışmalarımızdan Kareler</h2>
+      <p>Saha çalışmalarımızdan ve sera uygulamalarımızdan görüntüler.</p>
+    </div>
 
-<!-- TEKLİF FORMU -->
+    <div class="gallery-grid">
+      <img src="sera-ic-yapi.webp" alt="Sera iç yapı çalışması" loading="lazy">
+      <img src="sera-kurulum-02.webp" alt="Sera kurulum çalışması" loading="lazy">
+      <img src="sera-montaj-01.webp" alt="Sera montaj çalışması" loading="lazy">
+      <img src="sera-saha-hazirligi.webp" alt="Sera saha hazırlığı" loading="lazy">
+    </div>
 
-<section class="quote" id="teklif">
-  <div class="section-title">
-    <h2>Projeniz İçin Teklif Alın</h2>
-    <p>Projenizi kısaca anlatın, sizinle iletişime geçelim.</p>
-  </div>
-
-  <div class="quote-box">
-    <h3>Sera Projenizi Anlatın</h3>
-    <p>
-      Formu doldurduğunuzda bilgileriniz WhatsApp üzerinden
-      bize iletilmek üzere hazır hale gelecektir.
-    </p>
-
-    <form id="quoteForm">
-      <div class="form-grid">
-
-        <div class="form-field">
-          <label for="name">Adınız Soyadınız</label>
-          <input id="name" name="name" type="text"
-                 placeholder="Adınız Soyadınız" required>
-        </div>
-
-        <div class="form-field">
-          <label for="phone">Telefon Numaranız</label>
-          <input id="phone" name="phone" type="tel"
-                 placeholder="05XX XXX XX XX" required>
-        </div>
-
-        <div class="form-field">
-          <label for="location">Proje Konumu</label>
-          <input id="location" name="location" type="text"
-                 placeholder="İl / İlçe" required>
-        </div>
-
-        <div class="form-field">
-          <label for="type">Sera Projesi</label>
-          <select id="type" name="type" required>
-            <option value="">Seçim yapınız</option>
-            <option>Üretim serası</option>
-            <option>Süs bitkileri serası</option>
-            <option>Diğer sera projesi</option>
-            <option>Henüz karar vermedim</option>
-          </select>
-        </div>
-
-        <div class="form-field full">
-          <label for="details">Proje Detayları</label>
-          <textarea id="details" name="details"
-                    placeholder="Sera ölçüsü, arazi durumu ve projeniz hakkında bilgi verebilirsiniz."></textarea>
-        </div>
-
-      </div>
-
-      <button class="btn" type="submit">
-        WhatsApp Üzerinden Gönder
-      </button>
-    </form>
   </div>
 </section>
 
-<!-- İLETİŞİM -->
+<!-- CONTACT -->
 
 <section class="contact" id="iletisim">
-  <div class="section-title">
-    <h2>İletişim</h2>
-    <p>Projeniz hakkında görüşmek için bize ulaşın.</p>
-  </div>
+  <div class="container">
 
-  <div class="contact-info">
-    <h3>Bizimle İletişime Geçin</h3>
-    <h2>0532 052 78 07</h2>
-    <h3>Mehmet KIRIT</h3>
+    <div class="section-title">
+      <span>İLETİŞİM</span>
+      <h2>Projenizi Birlikte Değerlendirelim</h2>
+      <p>Sera projeniz hakkında bilgi almak ve teklif talebinde bulunmak için bize ulaşın.</p>
+    </div>
 
-    <p>
-      Sera projeniz hakkında bilgi almak, fikirlerinizi paylaşmak
-      ve size uygun çözümleri değerlendirmek için bizimle
-      iletişime geçebilirsiniz.
-    </p>
+    <div class="contact-grid">
 
-    <a class="btn"
-       href="https://wa.me/905320527807"
-       target="_blank" rel="noopener">
-      WhatsApp ile İletişime Geçin
-    </a>
+      <div class="contact-info">
+        <h3>Yağmur Seracılık</h3>
+        <p>Doğadan Geleceğe</p>
+        <p>📞 0532 052 78 07</p>
+        <p>📍 Türkiye ve yurt dışı sera kurulum hizmetleri</p>
+        <p>Projeleriniz ve iş birliği talepleriniz için bizimle iletişime geçebilirsiniz.</p>
+        <a class="primary-button" href="https://wa.me/905320527807" target="_blank" rel="noopener">WhatsApp ile Ulaşın</a>
+      </div>
+
+      <div class="contact-box">
+        <h3>Teklif Talep Formu</h3>
+        <form onsubmit="sendWhatsApp(event)">
+          <input type="text" id="name" placeholder="Adınız Soyadınız" required>
+          <input type="tel" id="phone" placeholder="Telefon Numaranız" required>
+          <input type="text" id="project" placeholder="Proje / Şehir Bilgisi">
+          <textarea id="message" placeholder="Projeniz hakkında kısaca bilgi verin..." required></textarea>
+          <button type="submit">WhatsApp Üzerinden Gönder</button>
+        </form>
+      </div>
+
+    </div>
   </div>
 </section>
 
 </main>
 
-<!-- ALT BİLGİ VE SOSYAL MEDYA -->
+<!-- FOOTER -->
 
 <footer>
-  <div class="footer-content">
+  <div class="container">
 
-    <div class="footer-brand">
-      <h3>YAĞMUR SERACILIK</h3>
-      <p>Doğadan Geleceğe</p>
-      <p>
-        Türkiye'de ve yurt dışında sera kurulum
-        ve montaj çözümleri.
-      </p>
-      <p>İletişim: 0532 052 78 07</p>
-    </div>
+    <div class="footer-inner">
 
-    <div class="social-area">
-      <h3>Sosyal Medyada Bizi Takip Edin</h3>
+      <div class="footer-brand">
+        <strong>YAĞMUR SERACILIK</strong>
+        <p>Doğadan Geleceğe</p>
+      </div>
 
-      <div class="social-links">
+      <div class="social-area">
+        <span>Sosyal Medyada Bizi Takip Edin:</span>
 
-        <a class="social-link"
-           href="https://www.instagram.com/kaan_mehemet07/"
-           target="_blank" rel="noopener">
-          <img src="https://cdn.simpleicons.org/instagram/E4405F"
-               alt="Instagram">
+        <a class="social-link" href="https://www.instagram.com/kaan_mehemet07/" target="_blank" rel="noopener">
+          <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram">
           Instagram
         </a>
 
-        <a class="social-link"
-           href="https://www.tiktok.com/@yagmurserasistemleri"
-           target="_blank" rel="noopener">
-          <img src="https://cdn.simpleicons.org/tiktok/FFFFFF"
-               alt="TikTok">
+        <a class="social-link" href="https://www.tiktok.com/@yagmurserasistemleri" target="_blank" rel="noopener">
+          <img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="TikTok">
           TikTok
         </a>
 
-        <a class="social-link"
-           href="https://wa.me/905320527807"
-           target="_blank" rel="noopener">
-          <img src="https://cdn.simpleicons.org/whatsapp/25D366"
-               alt="WhatsApp">
+        <a class="social-link" href="https://wa.me/905320527807" target="_blank" rel="noopener">
+          <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
           WhatsApp
         </a>
-
       </div>
+
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> Yağmur Seracılık. Tüm hakları saklıdır.
     </div>
 
   </div>
-
-  <div class="footer-bottom">
-    © 2026 Yağmur Seracılık. Tüm hakları saklıdır.
-  </div>
 </footer>
 
-<!-- SABİT WHATSAPP BUTONU -->
-
-<a class="whatsapp-fixed"
-   href="https://wa.me/905320527807"
-   target="_blank" rel="noopener">
-  <img src="https://cdn.simpleicons.org/whatsapp/FFFFFF"
-       alt="">
+<a class="whatsapp-float" href="https://wa.me/905320527807" target="_blank" rel="noopener">
   WhatsApp
 </a>
 
@@ -1082,28 +979,25 @@ function closeMenu() {
   document.getElementById("mainNav").classList.remove("open");
 }
 
-document.getElementById("quoteForm").addEventListener("submit", function(event) {
+function sendWhatsApp(event) {
   event.preventDefault();
 
-  const name = document.getElementById("name").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const location = document.getElementById("location").value.trim();
-  const type = document.getElementById("type").value;
-  const details = document.getElementById("details").value.trim();
+  const name = document.getElementById("name").value;
+  const phone = document.getElementById("phone").value;
+  const project = document.getElementById("project").value;
+  const message = document.getElementById("message").value;
 
-  const message =
-    "Merhaba, Yağmur Seracılık web sitesi üzerinden teklif almak istiyorum.%0A%0A" +
+  const text =
+    "Merhaba, Yağmur Seracılık web sitesinden teklif talep ediyorum.%0A%0A" +
     "Ad Soyad: " + encodeURIComponent(name) + "%0A" +
     "Telefon: " + encodeURIComponent(phone) + "%0A" +
-    "Proje Konumu: " + encodeURIComponent(location) + "%0A" +
-    "Sera Projesi: " + encodeURIComponent(type) + "%0A" +
-    "Proje Detayları: " + encodeURIComponent(details);
+    "Proje / Şehir: " + encodeURIComponent(project) + "%0A" +
+    "Mesaj: " + encodeURIComponent(message);
 
-  window.open(
-    "https://wa.me/905320527807?text=" + message,
-    "_blank"
-  );
-});
+  window.open("https://wa.me/905320527807?text=" + text, "_blank");
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
