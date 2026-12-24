@@ -1,281 +1,1624 @@
 
-<!-- YAĞMUR SERACILIK - TÜRKİYE İL SINIRLARI HARİTASI -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet"
- href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<title>Yağmur Seracılık | Doğadan Geleceğe</title>
+<meta name="description" content="Yağmur Seracılık. Türkiye ve yurt dışında profesyonel sera kurulum, proje ve montaj hizmetleri.">
+
+<link rel="icon" type="image/jpeg" href="8026f7a6-2cd4-4921-9388-35e263dffa60.jpg">
 
 <style>
-.project-map-section {
-  padding: 65px 20px;
-  background: #f5f8f5;
-  text-align: center;
+:root {
+  --green: #174b32;
+  --dark: #103624;
+  --light: #f3f6f2;
+  --blue: #244d68;
+  --white: #ffffff;
+  --text: #202820;
 }
 
-.project-map-section h2 {
-  color: #174c35;
-  font-size: 32px;
-  font-weight: 800;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: white;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+
+section {
+  padding: 85px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title span {
+  color: var(--green);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.section-title h2 {
+  font-size: clamp(27px, 4vw, 39px);
+  color: var(--dark);
+  margin-top: 8px;
+}
+
+.section-title p {
+  max-width: 680px;
+  margin: 12px auto 0;
+  color: #555;
+}
+
+/* HEADER */
+
+header {
+  background: var(--green);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 18px #0002;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 94px;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: stretch;
+  min-height: 76px;
+  overflow: hidden;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  width: 91px;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 66px;
+  object-fit: contain;
+}
+
+.brand-name {
+  background: var(--green);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 15px;
+}
+
+.brand-name strong {
+  font-size: 21px;
+  line-height: 1.1;
+  letter-spacing: 1px;
+}
+
+.brand-name small {
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+nav a {
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+nav a:hover {
+  color: #c8dfc9;
+}
+
+nav .nav-button {
+  background: white;
+  color: var(--green);
+  padding: 12px 19px;
+  border-radius: 5px;
+}
+
+.menu-toggle {
+  display: none;
+  color: white;
+  background: transparent;
+  border: 0;
+  font-size: 29px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(9,37,24,.88), rgba(9,37,24,.48)),
+    url("sera-ic-yapi.webp") center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 720px;
+  padding: 80px 0;
+}
+
+.hero-label {
+  display: inline-block;
+  border: 1px solid #ffffff80;
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 23px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 6vw, 66px);
+  line-height: 1.12;
+  margin-bottom: 22px;
+}
+
+.hero p {
+  font-size: 17px;
+  max-width: 600px;
+  color: #f0f4f0;
+  margin-bottom: 30px;
+}
+
+.primary-button {
+  display: inline-block;
+  background: white;
+  color: var(--green);
+  padding: 14px 24px;
+  border-radius: 5px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.primary-button:hover {
+  background: #dcebdc;
+  transform: translateY(-2px);
+}
+
+/* İSTATİSTİKLER */
+
+.stats-section {
+  background: var(--green);
+  padding: 35px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px 15px;
+  text-align: center;
+  box-shadow: 0 8px 25px #0002;
+  border-bottom: 5px solid #b5d0b7;
+  transition: transform .25s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-number {
+  color: var(--green);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 900;
+  line-height: 1.2;
   margin-bottom: 10px;
 }
 
-.project-map-section p {
-  color: #555;
-  margin-bottom: 25px;
+.stat-label {
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  text-transform: uppercase;
 }
 
-#yagmurTurkeyMap {
-  width: 100%;
-  max-width: 1150px;
-  height: 570px;
+/* HAKKIMIZDA */
+
+.about {
+  background: var(--light);
+}
+
+.about-banner {
+  background: var(--green);
+  color: white;
+  border-radius: 12px;
+  padding: 40px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.about-banner h3 {
+  font-size: clamp(25px, 4vw, 36px);
+  margin-bottom: 12px;
+}
+
+.about-banner p {
+  max-width: 780px;
   margin: auto;
-  border-radius: 18px;
-  border: 1px solid #d7e2d9;
-  box-shadow: 0 8px 25px rgba(0,0,0,.10);
-  z-index: 1;
+  color: #e8f0e9;
 }
 
-.project-number {
-  background: #174c35;
-  color: white;
-  border: 2px solid white;
-  border-radius: 20px;
-  padding: 5px 9px;
-  font-size: 12px;
-  font-weight: 800;
-  box-shadow: 0 2px 7px #0004;
-  white-space: nowrap;
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
 }
 
-.map-total-box {
-  max-width: 1150px;
-  margin: 24px auto 0;
-  padding: 20px;
-  background: #174c35;
-  color: white;
-  border-radius: 13px;
-  font-size: 21px;
-  font-weight: 800;
-}
-
-.map-cyprus-box {
-  max-width: 1150px;
-  margin: 12px auto;
-  padding: 15px;
+.info-card {
   background: white;
-  color: #174c35;
-  border: 1px solid #d7e2d9;
+  padding: 27px 22px;
   border-radius: 10px;
-  font-weight: 700;
+  border: 1px solid #e2e9e1;
+  box-shadow: 0 7px 20px #193b2410;
 }
 
-.leaflet-popup-content {
+.info-card .symbol {
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.info-card h3 {
+  color: var(--green);
+  font-size: 18px;
+  margin-bottom: 9px;
+}
+
+.info-card p {
   font-size: 14px;
-  line-height: 1.7;
+  color: #424a43;
 }
 
-@media(max-width:600px) {
-  #yagmurTurkeyMap {
-    height: 430px;
+/* HİZMETLER */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.service-card {
+  background: white;
+  border: 1px solid #e1e8e1;
+  border-radius: 10px;
+  padding: 32px 27px;
+  box-shadow: 0 8px 25px #102b1b0d;
+  transition: .25s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: #8eae92;
+}
+
+.service-card .symbol {
+  font-size: 35px;
+  margin-bottom: 17px;
+}
+
+.service-card h3 {
+  color: var(--green);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  color: #4d554e;
+  font-size: 14px;
+}
+
+/* ÇALIŞMA SÜRECİ */
+
+.process {
+  background: #f2f5f1;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.process-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 290px;
+  background: white;
+  border: 1px solid #d6e0d5;
+  border-radius: 12px;
+  padding: 28px 23px;
+  box-shadow: 0 8px 22px #142e1b10;
+}
+
+.process-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .23;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 115% auto;
+}
+
+.process-card:nth-child(1)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 230'%3E%3Cg fill='none' stroke='%23174b32' stroke-width='3'%3E%3Cpath d='M25 190V110L200 25 375 110V190M45 190V120L200 45 355 120V190M25 110H375M45 120H355M90 95V190M150 65V190M250 65V190M310 95V190M25 190H375'/%3E%3Cpath d='M70 150H330M70 170H330' stroke-dasharray='5 5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.process-card:nth-child(2)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 230'%3E%3Cg fill='none' stroke='%23244d68' stroke-width='3'%3E%3Cpath d='M35 190V90Q200 -15 365 90V190M60 190V100Q200 10 340 100V190M35 190H365M60 150H340M100 65V190M200 25V190M300 65V190'/%3E%3Cpath d='M25 205H375M45 215H355' stroke-dasharray='7 5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.process-card:nth-child(3)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 230'%3E%3Cg fill='none' stroke='%23174b32' stroke-width='3'%3E%3Cpath d='M25 190V110L200 30 375 110V190M25 110H375M60 125V190M115 85V190M200 45V190M285 85V190M340 125V190M25 190H375M55 160H345'/%3E%3Ccircle cx='200' cy='110' r='23'/%3E%3Cpath d='M200 87V133M177 110H223'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.process-card:nth-child(4)::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 230'%3E%3Cg fill='none' stroke='%23244d68' stroke-width='3'%3E%3Cpath d='M30 190V105L200 25 370 105V190M50 190V115L200 45 350 115V190M30 190H370M50 140H350M100 95V190M200 45V190M300 95V190'/%3E%3Cpath d='M165 150L190 175 240 115' stroke-width='7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.process-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  background: var(--green);
+  color: white;
+  font-weight: 800;
+  border-radius: 50%;
+  margin-bottom: 19px;
+}
+
+.process-card h3 {
+  color: var(--dark);
+  font-size: 19px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.process-card p {
+  font-size: 14px;
+  color: #343d35;
+  font-weight: 600;
+}
+
+/* PROJELERİMİZ */
+
+.projects-section {
+  background: #f3f6f2;
+}
+
+.project-group {
+  margin-bottom: 65px;
+}
+
+.project-group:last-child {
+  margin-bottom: 0;
+}
+
+.project-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid #dce7dc;
+}
+
+.project-heading .heading-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green);
+  color: white;
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+.project-heading h3 {
+  color: var(--dark);
+  font-size: clamp(22px, 3vw, 29px);
+  font-weight: 900;
+}
+
+.project-heading p {
+  color: #59635a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+}
+
+.project-card {
+  background: white;
+  border-radius: 11px;
+  border: 1px solid #e0e8df;
+  border-bottom: 4px solid var(--green);
+  padding: 23px 12px 20px;
+  text-align: center;
+  box-shadow: 0 6px 19px #163b2410;
+  transition: .25s;
+  min-height: 145px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px #163b2420;
+  border-bottom-color: #86a98a;
+}
+
+.project-card h4 {
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+  line-height: 1.3;
+}
+
+.project-count {
+  color: var(--dark);
+  font-size: 39px;
+  line-height: 1.1;
+  font-weight: 900;
+}
+
+.project-caption {
+  color: #68746a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-top: 5px;
+}
+
+.project-total {
+  background: var(--green);
+  color: white;
+  border-radius: 10px;
+  padding: 23px;
+  margin-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.project-total strong {
+  font-size: 15px;
+  letter-spacing: .5px;
+}
+
+.project-total span {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+/* FOTOĞRAF GALERİSİ */
+
+.gallery {
+  background: white;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  border-radius: 9px;
+  transition: .3s;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.015);
+}
+
+/* İLETİŞİM */
+
+.contact {
+  background: var(--green);
+  color: white;
+}
+
+.contact .section-title h2 {
+  color: white;
+}
+
+.contact .section-title p,
+.contact .section-title span {
+  color: #e1eee2;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.contact-info h3 {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.contact-info p {
+  color: #e2ece3;
+  margin-bottom: 13px;
+}
+
+.contact-box {
+  background: white;
+  color: var(--text);
+  border-radius: 10px;
+  padding: 30px;
+}
+
+.contact-box h3 {
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.contact-box input,
+.contact-box textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 7px 0;
+  border: 1px solid #d8e0d8;
+  border-radius: 5px;
+  font: inherit;
+}
+
+.contact-box textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.contact-box button {
+  width: 100%;
+  padding: 14px;
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+  background: #102d20;
+  color: white;
+  padding: 30px 0;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.footer-brand strong {
+  font-size: 19px;
+}
+
+.footer-brand p {
+  color: #cbd8ce;
+  font-size: 12px;
+}
+
+.social-area {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.social-area > span {
+  font-size: 13px;
+  color: #dce8de;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: white;
+  font-size: 12px;
+  transition: .2s;
+}
+
+.social-link:hover {
+  opacity: .7;
+}
+
+.social-link img {
+  width: 23px;
+  height: 23px;
+  object-fit: contain;
+}
+
+.copyright {
+  border-top: 1px solid #ffffff20;
+  margin-top: 23px;
+  padding-top: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: #c5d2c8;
+}
+
+/* WHATSAPP BUTONU */
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 900;
+  background: #25D366;
+  color: white;
+  padding: 13px 18px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 5px 18px #0003;
+}
+
+/* TABLET */
+
+@media(max-width: 950px) {
+  nav {
+    gap: 13px;
   }
 
-  .project-map-section h2 {
+  nav a {
+    font-size: 12px;
+  }
+
+  .about-grid,
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* MOBİL */
+
+@media(max-width: 720px) {
+  .header-inner {
+    min-height: 78px;
+  }
+
+  .brand {
+    min-height: 63px;
+  }
+
+  .brand-logo {
+    width: 72px;
+    padding: 5px;
+  }
+
+  .brand-logo img {
+    height: 55px;
+  }
+
+  .brand-name {
+    padding: 7px 10px;
+  }
+
+  .brand-name strong {
+    font-size: 16px;
+  }
+
+  .brand-name small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--dark);
+    padding: 20px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    font-size: 15px;
+    padding: 12px 5px;
+  }
+
+  nav .nav-button {
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .hero {
+    min-height: 520px;
+  }
+
+  .hero-content {
+    padding: 65px 0;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .stats-section {
+    padding: 25px 0;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .stat-card {
+    padding: 22px 12px;
+  }
+
+  .about-grid,
+  .services-grid,
+  .process-grid,
+  .gallery-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-banner {
+    padding: 27px 20px;
+  }
+
+  .process-card {
+    min-height: 260px;
+  }
+
+  .gallery-grid img {
+    height: 245px;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .project-card {
+    min-height: 130px;
+    padding: 18px 8px;
+  }
+
+  .project-card h4 {
+    font-size: 14px;
+  }
+
+  .project-count {
+    font-size: 34px;
+  }
+
+  .project-heading {
+    align-items: flex-start;
+  }
+
+  .project-total {
+    padding: 18px;
+  }
+
+  .project-total strong {
+    font-size: 13px;
+  }
+
+  .project-total span {
     font-size: 25px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .social-area {
+    gap: 13px;
+  }
+}
+
+@media(max-width: 380px) {
+  .project-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .project-card h4 {
+    font-size: 12px;
+  }
+
+  .project-count {
+    font-size: 30px;
   }
 }
 </style>
+</head>
 
-<section class="project-map-section">
+<body>
 
-  <h2>Türkiye'deki Projelerimiz</h2>
+<header>
+  <div class="container header-inner">
 
-  <p>
-    Türkiye'nin dört bir yanında hayata geçirdiğimiz
-    sera projelerimizi harita üzerinden keşfedin.
-  </p>
+    <a href="#anasayfa" class="brand">
+      <div class="brand-logo">
+        <img src="8026f7a6-2cd4-4921-9388-35e263dffa60.jpg" alt="Yağmur Seracılık orijinal logosu">
+      </div>
 
-  <div id="yagmurTurkeyMap"></div>
+      <div class="brand-name">
+        <strong>YAĞMUR<br>SERACILIK</strong>
+        <small>DOĞADAN GELECEĞE</small>
+      </div>
+    </a>
 
-  <div class="map-total-box">
-    174 TÜRKİYE PROJESİ
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menüyü aç">☰</button>
+
+    <nav id="mainNav">
+      <a href="#anasayfa" onclick="closeMenu()">Ana Sayfa</a>
+      <a href="#hakkimizda" onclick="closeMenu()">Hakkımızda</a>
+      <a href="#hizmetler" onclick="closeMenu()">Hizmetlerimiz</a>
+      <a href="#surec" onclick="closeMenu()">Çalışma Sürecimiz</a>
+      <a href="#projeler" onclick="closeMenu()">Projelerimiz</a>
+      <a href="#iletisim" class="nav-button" onclick="closeMenu()">Teklif Al</a>
+    </nav>
+
   </div>
+</header>
 
-  <div class="map-cyprus-box">
-    Kıbrıs: 2 Proje
-    <br>
-    <small>Yurt dışı çalışmalarımız arasında ayrıca gösterilmektedir.</small>
+<main>
+
+<!-- ANA GÖRSEL -->
+
+<section class="hero" id="anasayfa">
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-label">PROFESYONEL SERA ÇÖZÜMLERİ</span>
+      <h1>Geleceğin Seralarını Birlikte Kuruyoruz.</h1>
+      <p>
+        Yağmur Seracılık olarak sera projelendirme, kurulum ve montaj
+        süreçlerinde güvenilir ve profesyonel çözümler sunuyoruz.
+        Türkiye'de ve yurt dışında hizmet veriyoruz.
+      </p>
+      <a href="#iletisim" class="primary-button">Projeniz İçin Teklif Alın →</a>
+    </div>
   </div>
-
 </section>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- İSTATİSTİK KUTULARI -->
+
+<section class="stats-section">
+  <div class="container stats-grid">
+
+    <div class="stat-card">
+      <div class="stat-number">
+        <span class="counter" data-target="100">0</span>+
+      </div>
+      <div class="stat-label">Kurulan Sera</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-number">
+        <span class="counter" data-target="8">0</span>
+      </div>
+      <div class="stat-label">Hizmet Verilen Ülke</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-number">
+        <span class="counter" data-target="30">0</span>
+      </div>
+      <div class="stat-label">Yıllık Güven ve Tecrübe</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HAKKIMIZDA -->
+
+<section class="about" id="hakkimizda">
+  <div class="container">
+
+    <div class="about-banner">
+      <h3>Geleceğin Seralarını Birlikte Kuruyoruz.</h3>
+      <p>
+        Her projeye ihtiyaçları anlayarak başlıyor, doğru planlama ve
+        profesyonel uygulamayla sera kurulum süreçlerini titizlikle
+        yürütüyoruz. Hedefimiz, sağlam ve uzun ömürlü çözümler sunmak.
+      </p>
+    </div>
+
+    <div class="about-grid">
+
+      <article class="info-card">
+        <div class="symbol">🏗️</div>
+        <h3>Profesyonel Yaklaşım</h3>
+        <p>Her projeyi kendi ihtiyaçları doğrultusunda değerlendiriyor, planlı bir çalışma anlayışıyla ilerliyoruz.</p>
+      </article>
+
+      <article class="info-card">
+        <div class="symbol">🌱</div>
+        <h3>Doğru Çözümler</h3>
+        <p>Projenin özelliklerine ve saha koşullarına uygun sera çözümleri üzerinde çalışıyoruz.</p>
+      </article>
+
+      <article class="info-card">
+        <div class="symbol">🤝</div>
+        <h3>Güvenilir İş Birliği</h3>
+        <p>İletişimi ve koordinasyonu çalışma sürecimizin önemli bir parçası olarak görüyoruz.</p>
+      </article>
+
+      <article class="info-card">
+        <div class="symbol">🌍</div>
+        <h3>Geniş Hizmet Ağı</h3>
+        <p>Türkiye'de ve yurt dışında sera kurulum ve montaj projelerinde hizmet sunuyoruz.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- HİZMETLERİMİZ -->
+
+<section id="hizmetler">
+  <div class="container">
+
+    <div class="section-title">
+      <span>HİZMETLERİMİZ</span>
+      <h2>Sera Kurulumunda Çözüm Ortağınız</h2>
+      <p>Projenizin ihtiyaçlarına göre planlanan sera kurulum ve uygulama hizmetleri.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <article class="service-card">
+        <div class="symbol">📐</div>
+        <h3>Proje ve Planlama</h3>
+        <p>Proje ihtiyaçlarının değerlendirilmesi ve sera kurulumuna yönelik planlama çalışmaları.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="symbol">🏗️</div>
+        <h3>Sera Kurulumu</h3>
+        <p>Belirlenen proje doğrultusunda sera yapısının kurulum ve uygulama süreçleri.</p>
+      </article>
+
+      <article class="service-card">
+        <div class="symbol">🔧</div>
+        <h3>Montaj Hizmetleri</h3>
+        <p>Sera yapısının montaj aşamalarının planlı ve koordineli şekilde yürütülmesi.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ÇALIŞMA SÜRECİMİZ -->
+
+<section class="process" id="surec">
+  <div class="container">
+
+    <div class="section-title">
+      <span>ÇALIŞMA SÜRECİMİZ</span>
+      <h2>Fikirden Kuruluma, Her Aşamada Yanınızdayız</h2>
+      <p>Projelerinizi belirli aşamalar doğrultusunda planlıyor ve uyguluyoruz.</p>
+    </div>
+
+    <div class="process-grid">
+
+      <article class="process-card">
+        <div class="process-number">01</div>
+        <h3>Projelendirme ve Analiz</h3>
+        <p>İhtiyaçlarınızı, proje hedeflerinizi ve saha koşullarını değerlendiriyoruz.</p>
+      </article>
+
+      <article class="process-card">
+        <div class="process-number">02</div>
+        <h3>Uygun Çözümün Belirlenmesi</h3>
+        <p>Projenize uygun sera yapısı ve uygulama detayları üzerinde çalışıyoruz.</p>
+      </article>
+
+      <article class="process-card">
+        <div class="process-number">03</div>
+        <h3>Kurulum ve Montaj</h3>
+        <p>Planlanan uygulama doğrultusunda kurulum ve montaj çalışmalarını yürütüyoruz.</p>
+      </article>
+
+      <article class="process-card">
+        <div class="process-number">04</div>
+        <h3>Proje Tamamlama</h3>
+        <p>Çalışma aşamalarını tamamlayarak projeyi planlanan şekilde sonuçlandırıyoruz.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJELERİMİZ -->
+
+<section class="projects-section" id="projeler">
+  <div class="container">
+
+    <div class="section-title">
+      <span>PROJE REFERANSLARIMIZ</span>
+      <h2>Gerçekleştirdiğimiz Projeler</h2>
+      <p>
+        Türkiye'de ve uluslararası alanda tamamladığımız sera projelerimizin
+        bölgelere göre dağılımını inceleyebilirsiniz.
+      </p>
+    </div>
+
+    <!-- TÜRKİYE PROJELERİ -->
+
+    <div class="project-group">
+
+      <div class="project-heading">
+        <div class="heading-icon">🇹🇷</div>
+        <div>
+          <h3>Türkiye Projelerimiz</h3>
+          <p>Türkiye genelinde gerçekleştirdiğimiz projeler</p>
+        </div>
+      </div>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <h4>ANTALYA</h4>
+          <div class="project-count">30</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>KONYA</h4>
+          <div class="project-count">7</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>KAYSERİ</h4>
+          <div class="project-count">4</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>İSTANBUL</h4>
+          <div class="project-count">3</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>İZMİR</h4>
+          <div class="project-count">12</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>DENİZLİ</h4>
+          <div class="project-count">5</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>SAFRANBOLU</h4>
+          <div class="project-count">1</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>ÇORLU</h4>
+          <div class="project-count">1</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>TEKİRDAĞ</h4>
+          <div class="project-count">2</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>GİRESUN</h4>
+          <div class="project-count">3</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>ARTVİN</h4>
+          <div class="project-count">1</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>SAMSUN</h4>
+          <div class="project-count">3</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>TRABZON</h4>
+          <div class="project-count">37</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>NEVŞEHİR</h4>
+          <div class="project-count">3</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>ANKARA</h4>
+          <div class="project-count">8</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>AKSARAY</h4>
+          <div class="project-count">16</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>HATAY</h4>
+          <div class="project-count">1</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>KIRIKKALE</h4>
+          <div class="project-count">2</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>KIRKLARELİ</h4>
+          <div class="project-count">2</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>EDİRNE</h4>
+          <div class="project-count">1</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>AĞRI</h4>
+          <div class="project-count">1</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>MANİSA</h4>
+          <div class="project-count">6</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>AFYON</h4>
+          <div class="project-count">6</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>BURDUR</h4>
+          <div class="project-count">2</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>BALIKESİR</h4>
+          <div class="project-count">2</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>ÇANAKKALE</h4>
+          <div class="project-count">2</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>BURSA</h4>
+          <div class="project-count">2</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>KIBRIS</h4>
+          <div class="project-count">2</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>MERSİN</h4>
+          <div class="project-count">3</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>ANAMUR</h4>
+          <div class="project-count">3</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>MARDİN</h4>
+          <div class="project-count">3</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>URFA</h4>
+          <div class="project-count">2</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+      </div>
+
+      <div class="project-total">
+        <strong>TÜRKİYE TOPLAM PROJE</strong>
+        <span>176</span>
+      </div>
+
+    </div>
+
+    <!-- ULUSLARARASI PROJELER -->
+
+    <div class="project-group">
+
+      <div class="project-heading">
+        <div class="heading-icon">🌍</div>
+        <div>
+          <h3>Uluslararası Projelerimiz</h3>
+          <p>Yurt dışında gerçekleştirdiğimiz projeler</p>
+        </div>
+      </div>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <h4>IRAK</h4>
+          <div class="project-count">1</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>ÖZBEKİSTAN</h4>
+          <div class="project-count">3</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>KAZAKİSTAN</h4>
+          <div class="project-count">2</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>GÜRCİSTAN</h4>
+          <div class="project-count">2</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>AFRİKA / ÇAD</h4>
+          <div class="project-count">1</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>AZERBAYCAN</h4>
+          <div class="project-count">1</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>NAHÇIVAN</h4>
+          <div class="project-count">1</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+        <article class="project-card">
+          <h4>SURİYE</h4>
+          <div class="project-count">1</div>
+          <div class="project-caption">PROJE</div>
+        </article>
+
+      </div>
+
+      <div class="project-total">
+        <strong>ULUSLARARASI TOPLAM PROJE</strong>
+        <span>12</span>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FOTOĞRAF GALERİSİ -->
+
+<section class="gallery">
+  <div class="container">
+
+    <div class="section-title">
+      <span>SAHA ÇALIŞMALARIMIZ</span>
+      <h2>Çalışmalarımızdan Kareler</h2>
+      <p>Saha çalışmalarımızdan ve sera uygulamalarımızdan görüntüler.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <img src="sera-ic-yapi.webp" alt="Sera iç yapı çalışması" loading="lazy">
+      <img src="sera-kurulum-02.webp" alt="Sera kurulum çalışması" loading="lazy">
+      <img src="sera-montaj-01.webp" alt="Sera montaj çalışması" loading="lazy">
+      <img src="sera-saha-hazirligi.webp" alt="Sera saha hazırlığı" loading="lazy">
+    </div>
+
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+
+<section class="contact" id="iletisim">
+  <div class="container">
+
+    <div class="section-title">
+      <span>İLETİŞİM</span>
+      <h2>Projenizi Birlikte Değerlendirelim</h2>
+      <p>Sera projeniz hakkında bilgi almak ve teklif talebinde bulunmak için bize ulaşın.</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <h3>Yağmur Seracılık</h3>
+        <p>Doğadan Geleceğe</p>
+        <p>📞 0532 052 78 07</p>
+        <p>📍 Türkiye ve yurt dışı sera kurulum hizmetleri</p>
+        <p>Projeleriniz ve iş birliği talepleriniz için bizimle iletişime geçebilirsiniz.</p>
+        <a class="primary-button" href="https://wa.me/905320527807" target="_blank" rel="noopener">WhatsApp ile Ulaşın</a>
+      </div>
+
+      <div class="contact-box">
+        <h3>Teklif Talep Formu</h3>
+        <form onsubmit="sendWhatsApp(event)">
+          <input type="text" id="name" placeholder="Adınız Soyadınız" required>
+          <input type="tel" id="phone" placeholder="Telefon Numaranız" required>
+          <input type="text" id="project" placeholder="Proje / Şehir Bilgisi">
+          <textarea id="message" placeholder="Projeniz hakkında kısaca bilgi verin..." required></textarea>
+          <button type="submit">WhatsApp Üzerinden Gönder</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ALT BÖLÜM -->
+
+<footer>
+  <div class="container">
+
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <strong>YAĞMUR SERACILIK</strong>
+        <p>Doğadan Geleceğe</p>
+      </div>
+
+      <div class="social-area">
+        <span>Sosyal Medyada Bizi Takip Edin:</span>
+
+        <a class="social-link" href="https://www.instagram.com/kaan_mehemet07/" target="_blank" rel="noopener">
+          <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram">
+          Instagram
+        </a>
+
+        <a class="social-link" href="https://www.tiktok.com/@yagmurserasistemleri" target="_blank" rel="noopener">
+          <img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="TikTok">
+          TikTok
+        </a>
+
+        <a class="social-link" href="https://wa.me/905320527807" target="_blank" rel="noopener">
+          <img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp">
+          WhatsApp
+        </a>
+      </div>
+
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> Yağmur Seracılık. Tüm hakları saklıdır.
+    </div>
+
+  </div>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/905320527807" target="_blank" rel="noopener">
+  WhatsApp
+</a>
 
 <script>
-(async function () {
 
-  const map = L.map("yagmurTurkeyMap", {
-    scrollWheelZoom: false
-  });
+/* MOBİL MENÜ */
 
-  // İl bazında toplamlar.
-  // İlçe projeleri bağlı oldukları ilin toplamına eklenmiştir.
+function toggleMenu() {
+  document.getElementById("mainNav").classList.toggle("open");
+}
 
-  const projectData = {
-    "Antalya": {
-      count: 30,
-      detail: "Antalya: 30 proje"
-    },
-    "Konya": { count: 7 },
-    "Kayseri": { count: 4 },
-    "İstanbul": { count: 3 },
-    "İzmir": { count: 12 },
-    "Denizli": { count: 5 },
-    "Karabük": {
-      count: 1,
-      detail: "Safranbolu: 1 proje"
-    },
-    "Tekirdağ": {
-      count: 3,
-      detail: "Tekirdağ: 2 proje · Çorlu: 1 proje"
-    },
-    "Giresun": { count: 3 },
-    "Artvin": { count: 1 },
-    "Samsun": { count: 3 },
-    "Trabzon": { count: 37 },
-    "Nevşehir": { count: 3 },
-    "Ankara": { count: 8 },
-    "Aksaray": { count: 16 },
-    "Hatay": { count: 1 },
-    "Kırıkkale": { count: 2 },
-    "Kırklareli": { count: 2 },
-    "Edirne": { count: 1 },
-    "Ağrı": { count: 1 },
-    "Manisa": { count: 6 },
-    "Afyonkarahisar": { count: 6 },
-    "Burdur": { count: 2 },
-    "Balıkesir": { count: 2 },
-    "Çanakkale": { count: 2 },
-    "Bursa": { count: 2 },
-    "Mersin": {
-      count: 6,
-      detail: "Mersin: 3 proje · Anamur: 3 proje"
-    },
-    "Mardin": { count: 3 },
-    "Şanlıurfa": { count: 2 }
-  };
+function closeMenu() {
+  document.getElementById("mainNav").classList.remove("open");
+}
 
-  const normalize = value =>
-    value.toLocaleLowerCase("tr-TR")
-      .replaceAll("â", "a")
-      .trim();
+/* WHATSAPP TEKLİF FORMU */
 
-  function getProject(name) {
-    return Object.entries(projectData)
-      .find(([city]) => normalize(city) === normalize(name));
-  }
+function sendWhatsApp(event) {
+  event.preventDefault();
 
-  function provinceStyle(feature) {
-    const name = feature.properties.il_adi;
-    const result = getProject(name);
-    const count = result ? result[1].count : 0;
+  const name = document.getElementById("name").value;
+  const phone = document.getElementById("phone").value;
+  const project = document.getElementById("project").value;
+  const message = document.getElementById("message").value;
 
-    let fill = "#edf2ed";
+  const text =
+    "Merhaba, Yağmur Seracılık web sitesinden teklif talep ediyorum.\n\n" +
+    "Ad Soyad: " + name + "\n" +
+    "Telefon: " + phone + "\n" +
+    "Proje / Şehir: " + project + "\n" +
+    "Mesaj: " + message;
 
-    if (count >= 25) fill = "#145b38";
-    else if (count >= 10) fill = "#37865a";
-    else if (count > 0) fill = "#91bda0";
+  window.open(
+    "https://wa.me/905320527807?text=" + encodeURIComponent(text),
+    "_blank"
+  );
+}
 
-    return {
-      fillColor: fill,
-      weight: 1.2,
-      opacity: 1,
-      color: "#ffffff",
-      fillOpacity: 0.95
-    };
-  }
+/* OTOMATİK YIL */
 
-  try {
-    const response = await fetch(
-      "https://raw.githubusercontent.com/theaiagent/turkiye_iller_geojson/main/turkiye_iller.geojson"
-    );
+document.getElementById("year").textContent = new Date().getFullYear();
 
-    if (!response.ok) {
-      throw new Error("Harita verisi yüklenemedi.");
+/* ANİMASYONLU SAYILAR */
+
+const counters = document.querySelectorAll(".counter");
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      const counter = entry.target;
+      const target = Number(counter.dataset.target);
+      const duration = 1800;
+      const startTime = performance.now();
+
+      function updateNumber(now) {
+
+        const progress = Math.min(
+          (now - startTime) / duration,
+          1
+        );
+
+        const eased = 1 - Math.pow(1 - progress, 3);
+
+        counter.textContent = Math.floor(target * eased);
+
+        if (progress < 1) {
+          requestAnimationFrame(updateNumber);
+        } else {
+          counter.textContent = target;
+        }
+      }
+
+      requestAnimationFrame(updateNumber);
+      observer.unobserve(counter);
     }
 
-    const geoData = await response.json();
+  });
+}, { threshold: 0.5 });
 
-    const provinces = L.geoJSON(geoData, {
-      style: provinceStyle,
+counters.forEach(counter => observer.observe(counter));
 
-      onEachFeature: function (feature, layer) {
-        const name = feature.properties.il_adi;
-        const result = getProject(name);
-
-        if (!result) {
-          layer.bindPopup(
-            "<strong>" + name + "</strong><br>Henüz proje kaydı bulunmuyor."
-          );
-          return;
-        }
-
-        const count = result[1].count;
-        const detail = result[1].detail ||
-          name + ": " + count + " proje";
-
-        layer.bindPopup(
-          "<strong>" + name + "</strong><br>" +
-          "<b>" + count + " sera projesi</b><br>" +
-          detail
-        );
-
-        layer.on({
-          mouseover: function (event) {
-            event.target.setStyle({
-              weight: 3,
-              color: "#174c35",
-              fillOpacity: 1
-            });
-          },
-          mouseout: function (event) {
-            provinces.resetStyle(event.target);
-          }
-        });
-
-        // Proje sayısını haritada sürekli göster.
-        const center = layer.getBounds().getCenter();
-
-        L.marker(center, {
-          interactive: true,
-          icon: L.divIcon({
-            className: "",
-            html: '<div class="project-number">' +
-              count + ' PROJE</div>',
-            iconSize: [65, 27],
-            iconAnchor: [32, 13]
-          })
-        })
-        .addTo(map)
-        .bindPopup(
-          "<strong>" + name + "</strong><br>" +
-          count + " sera projesi<br>" + detail
-        );
-      }
-    }).addTo(map);
-
-    map.fitBounds(provinces.getBounds(), {
-      padding: [15, 15]
-    });
-
-  } catch (error) {
-    document.getElementById("yagmurTurkeyMap").innerHTML =
-      "Harita şu anda yüklenemedi. Lütfen sayfayı yenileyin.";
-    console.error(error);
-  }
-
-})();
 </script>
 
-<!-- Harita sınır verisi: OpenStreetMap katkıcıları / GeoJSON -->
-<div style="text-align:center;font-size:11px;color:#777;margin-top:8px;">
-  Harita verisi: OpenStreetMap katkıcıları · GeoJSON
-</div>
+</body>
+</html>
