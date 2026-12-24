@@ -1,153 +1,281 @@
 
-<!-- YAĞMUR SERACILIK - ETKİLEŞİMLİ TÜRKİYE HARİTASI -->
+<!-- YAĞMUR SERACILIK - TÜRKİYE İL SINIRLARI HARİTASI -->
 
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-/>
+<link rel="stylesheet"
+ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
-  .project-map-section {
-    padding: 65px 20px;
-    background: #f5f8f5;
-    text-align: center;
+.project-map-section {
+  padding: 65px 20px;
+  background: #f5f8f5;
+  text-align: center;
+}
+
+.project-map-section h2 {
+  color: #174c35;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.project-map-section p {
+  color: #555;
+  margin-bottom: 25px;
+}
+
+#yagmurTurkeyMap {
+  width: 100%;
+  max-width: 1150px;
+  height: 570px;
+  margin: auto;
+  border-radius: 18px;
+  border: 1px solid #d7e2d9;
+  box-shadow: 0 8px 25px rgba(0,0,0,.10);
+  z-index: 1;
+}
+
+.project-number {
+  background: #174c35;
+  color: white;
+  border: 2px solid white;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 2px 7px #0004;
+  white-space: nowrap;
+}
+
+.map-total-box {
+  max-width: 1150px;
+  margin: 24px auto 0;
+  padding: 20px;
+  background: #174c35;
+  color: white;
+  border-radius: 13px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.map-cyprus-box {
+  max-width: 1150px;
+  margin: 12px auto;
+  padding: 15px;
+  background: white;
+  color: #174c35;
+  border: 1px solid #d7e2d9;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.leaflet-popup-content {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media(max-width:600px) {
+  #yagmurTurkeyMap {
+    height: 430px;
   }
 
   .project-map-section h2 {
-    color: #174c35;
-    font-size: 32px;
-    margin-bottom: 10px;
+    font-size: 25px;
   }
-
-  .project-map-section p {
-    color: #555;
-    margin-bottom: 25px;
-  }
-
-  #yagmurTurkeyMap {
-    width: 100%;
-    height: 540px;
-    max-width: 1100px;
-    margin: auto;
-    border-radius: 18px;
-    border: 1px solid #d8e3da;
-    box-shadow: 0 8px 25px rgba(0,0,0,.10);
-    z-index: 1;
-  }
-
-  .map-count {
-    background: #17633e;
-    color: white;
-    border: 2px solid white;
-    border-radius: 20px;
-    padding: 6px 10px;
-    font-weight: 800;
-    font-size: 13px;
-    box-shadow: 0 2px 8px #0004;
-    white-space: nowrap;
-  }
-
-  .map-total {
-    margin: 25px auto 0;
-    max-width: 1100px;
-    background: #174c35;
-    color: white;
-    padding: 18px;
-    border-radius: 12px;
-    font-size: 20px;
-    font-weight: bold;
-  }
-
-  .map-cyprus {
-    margin: 12px auto 0;
-    max-width: 1100px;
-    color: #174c35;
-    font-weight: bold;
-  }
-
-  @media(max-width:600px) {
-    #yagmurTurkeyMap {
-      height: 420px;
-    }
-    .project-map-section h2 {
-      font-size: 25px;
-    }
-  }
+}
 </style>
 
 <section class="project-map-section">
+
   <h2>Türkiye'deki Projelerimiz</h2>
-  <p>Türkiye genelinde gerçekleştirdiğimiz sera kurulumlarını keşfedin.</p>
+
+  <p>
+    Türkiye'nin dört bir yanında hayata geçirdiğimiz
+    sera projelerimizi harita üzerinden keşfedin.
+  </p>
 
   <div id="yagmurTurkeyMap"></div>
 
-  <div class="map-total">
-    176 PROJE · TÜRKİYE VE KIBRIS
+  <div class="map-total-box">
+    174 TÜRKİYE PROJESİ
   </div>
 
-  <div class="map-cyprus">
-    Kıbrıs: 2 proje · Harita dışında ayrıca gösterilmektedir.
+  <div class="map-cyprus-box">
+    Kıbrıs: 2 Proje
+    <br>
+    <small>Yurt dışı çalışmalarımız arasında ayrıca gösterilmektedir.</small>
   </div>
+
 </section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
-  const yagmurMap = L.map("yagmurTurkeyMap", {
+(async function () {
+
+  const map = L.map("yagmurTurkeyMap", {
     scrollWheelZoom: false
-  }).setView([39.0, 35.0], 6);
+  });
 
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: '&copy; OpenStreetMap'
-  }).addTo(yagmurMap);
+  // İl bazında toplamlar.
+  // İlçe projeleri bağlı oldukları ilin toplamına eklenmiştir.
 
-  const projects = [
-    ["Antalya", 30, 36.8969, 30.7133],
-    ["Konya", 7, 37.8746, 32.4932],
-    ["Kayseri", 4, 38.7312, 35.4787],
-    ["İstanbul", 3, 41.0082, 28.9784],
-    ["İzmir", 12, 38.4237, 27.1428],
-    ["Denizli", 5, 37.7765, 29.0864],
-    ["Safranbolu", 1, 41.2500, 32.6940],
-    ["Çorlu", 1, 41.1592, 27.8000],
-    ["Tekirdağ", 2, 40.9780, 27.5110],
-    ["Giresun", 3, 40.9128, 38.3895],
-    ["Artvin", 1, 41.1828, 41.8183],
-    ["Samsun", 3, 41.2867, 36.3300],
-    ["Trabzon", 37, 41.0027, 39.7168],
-    ["Nevşehir", 3, 38.6244, 34.7239],
-    ["Ankara", 8, 39.9334, 32.8597],
-    ["Aksaray", 16, 38.3687, 34.0370],
-    ["Hatay", 1, 36.2021, 36.1600],
-    ["Kırıkkale", 2, 39.8468, 33.5153],
-    ["Kırklareli", 2, 41.7351, 27.2252],
-    ["Edirne", 1, 41.6771, 26.5557],
-    ["Ağrı", 1, 39.7191, 43.0506],
-    ["Manisa", 6, 38.6191, 27.4289],
-    ["Afyon", 6, 38.7507, 30.5567],
-    ["Burdur", 2, 37.7203, 30.2908],
-    ["Balıkesir", 2, 39.6484, 27.8826],
-    ["Çanakkale", 2, 40.1553, 26.4142],
-    ["Bursa", 2, 40.1885, 29.0610],
-    ["Mersin", 3, 36.8121, 34.6415],
-    ["Anamur", 3, 36.0750, 32.8369],
-    ["Mardin", 3, 37.3212, 40.7245],
-    ["Şanlıurfa", 2, 37.1674, 38.7955]
-  ];
+  const projectData = {
+    "Antalya": {
+      count: 30,
+      detail: "Antalya: 30 proje"
+    },
+    "Konya": { count: 7 },
+    "Kayseri": { count: 4 },
+    "İstanbul": { count: 3 },
+    "İzmir": { count: 12 },
+    "Denizli": { count: 5 },
+    "Karabük": {
+      count: 1,
+      detail: "Safranbolu: 1 proje"
+    },
+    "Tekirdağ": {
+      count: 3,
+      detail: "Tekirdağ: 2 proje · Çorlu: 1 proje"
+    },
+    "Giresun": { count: 3 },
+    "Artvin": { count: 1 },
+    "Samsun": { count: 3 },
+    "Trabzon": { count: 37 },
+    "Nevşehir": { count: 3 },
+    "Ankara": { count: 8 },
+    "Aksaray": { count: 16 },
+    "Hatay": { count: 1 },
+    "Kırıkkale": { count: 2 },
+    "Kırklareli": { count: 2 },
+    "Edirne": { count: 1 },
+    "Ağrı": { count: 1 },
+    "Manisa": { count: 6 },
+    "Afyonkarahisar": { count: 6 },
+    "Burdur": { count: 2 },
+    "Balıkesir": { count: 2 },
+    "Çanakkale": { count: 2 },
+    "Bursa": { count: 2 },
+    "Mersin": {
+      count: 6,
+      detail: "Mersin: 3 proje · Anamur: 3 proje"
+    },
+    "Mardin": { count: 3 },
+    "Şanlıurfa": { count: 2 }
+  };
 
-  projects.forEach(([city, count, lat, lng]) => {
-    const markerIcon = L.divIcon({
-      className: "",
-      html: `<div class="map-count">${count}</div>`,
-      iconSize: [42, 30],
-      iconAnchor: [21, 15]
+  const normalize = value =>
+    value.toLocaleLowerCase("tr-TR")
+      .replaceAll("â", "a")
+      .trim();
+
+  function getProject(name) {
+    return Object.entries(projectData)
+      .find(([city]) => normalize(city) === normalize(name));
+  }
+
+  function provinceStyle(feature) {
+    const name = feature.properties.il_adi;
+    const result = getProject(name);
+    const count = result ? result[1].count : 0;
+
+    let fill = "#edf2ed";
+
+    if (count >= 25) fill = "#145b38";
+    else if (count >= 10) fill = "#37865a";
+    else if (count > 0) fill = "#91bda0";
+
+    return {
+      fillColor: fill,
+      weight: 1.2,
+      opacity: 1,
+      color: "#ffffff",
+      fillOpacity: 0.95
+    };
+  }
+
+  try {
+    const response = await fetch(
+      "https://raw.githubusercontent.com/theaiagent/turkiye_iller_geojson/main/turkiye_iller.geojson"
+    );
+
+    if (!response.ok) {
+      throw new Error("Harita verisi yüklenemedi.");
+    }
+
+    const geoData = await response.json();
+
+    const provinces = L.geoJSON(geoData, {
+      style: provinceStyle,
+
+      onEachFeature: function (feature, layer) {
+        const name = feature.properties.il_adi;
+        const result = getProject(name);
+
+        if (!result) {
+          layer.bindPopup(
+            "<strong>" + name + "</strong><br>Henüz proje kaydı bulunmuyor."
+          );
+          return;
+        }
+
+        const count = result[1].count;
+        const detail = result[1].detail ||
+          name + ": " + count + " proje";
+
+        layer.bindPopup(
+          "<strong>" + name + "</strong><br>" +
+          "<b>" + count + " sera projesi</b><br>" +
+          detail
+        );
+
+        layer.on({
+          mouseover: function (event) {
+            event.target.setStyle({
+              weight: 3,
+              color: "#174c35",
+              fillOpacity: 1
+            });
+          },
+          mouseout: function (event) {
+            provinces.resetStyle(event.target);
+          }
+        });
+
+        // Proje sayısını haritada sürekli göster.
+        const center = layer.getBounds().getCenter();
+
+        L.marker(center, {
+          interactive: true,
+          icon: L.divIcon({
+            className: "",
+            html: '<div class="project-number">' +
+              count + ' PROJE</div>',
+            iconSize: [65, 27],
+            iconAnchor: [32, 13]
+          })
+        })
+        .addTo(map)
+        .bindPopup(
+          "<strong>" + name + "</strong><br>" +
+          count + " sera projesi<br>" + detail
+        );
+      }
+    }).addTo(map);
+
+    map.fitBounds(provinces.getBounds(), {
+      padding: [15, 15]
     });
 
-    L.marker([lat, lng], { icon: markerIcon })
-      .addTo(yagmurMap)
-      .bindPopup(`
-        <strong>${city}</strong><br>
-        ${count} sera projesi
-      `);
-  });
+  } catch (error) {
+    document.getElementById("yagmurTurkeyMap").innerHTML =
+      "Harita şu anda yüklenemedi. Lütfen sayfayı yenileyin.";
+    console.error(error);
+  }
+
+})();
 </script>
+
+<!-- Harita sınır verisi: OpenStreetMap katkıcıları / GeoJSON -->
+<div style="text-align:center;font-size:11px;color:#777;margin-top:8px;">
+  Harita verisi: OpenStreetMap katkıcıları · GeoJSON
+</div>
